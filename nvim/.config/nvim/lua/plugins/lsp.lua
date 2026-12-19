@@ -62,7 +62,7 @@ local function format()
   require("conform").format({ lsp_format = "fallback" })
 end
 vim.keymap.set({ "n", "i" }, "<F12>", format, { desc = "Format", silent = true })
-vim.api.nvim_create_user_command("Format", format, { desc = "Format current buffer with LSP" })
+vim.api.nvim_create_user_command("Format", format, { desc = "Format current buffer" })
 
 -- Diagnostic display
 vim.diagnostic.config({
@@ -88,9 +88,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("gr", vim.lsp.buf.references, "Goto References")
     map("gd", vim.lsp.buf.definition, "Goto Definition")
     map("gt", vim.lsp.buf.type_definition, "Goto Type Definition")
-    map("<leader>ca", function()
-      require("tiny-code-action").code_action()
-    end, "Code Action")
+    map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
     map("<leader>cp", function()
       require("actions-preview").code_actions()
     end, "Code Action Preview")
@@ -98,25 +96,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Lazy-init code-action plugins on first LspAttach.
+-- Initialize the code action preview on first LspAttach.
 vim.api.nvim_create_autocmd("LspAttach", {
   once = true,
   callback = function()
     require("actions-preview").setup({
       diff = { algorithm = "patience", ignore_whitespace = true },
     })
-    require("tiny-code-action").setup({ backend = "vim" })
   end,
 })
 
 -- Top-level LSP keymaps (always available).
-vim.keymap.set("n", "<leader>lr", function()
-  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
-    vim.lsp.stop_client(client.id)
-  end
-  vim.cmd("edit")
-end, { desc = "LSP Restart" })
-
+vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart<CR>", { desc = "LSP Restart" })
 vim.keymap.set("n", "<leader>li", "<cmd>checkhealth vim.lsp<CR>", { desc = "LSP Info" })
 
 vim.keymap.set("n", "<leader>lh", function()
@@ -228,9 +219,10 @@ require("mason").setup({
   },
 })
 
+local server_names = vim.tbl_keys(servers)
 require("mason-lspconfig").setup({
-  ensure_installed = vim.tbl_keys(servers),
-  automatic_enable = true,
+  ensure_installed = server_names,
+  automatic_enable = server_names,
 })
 
 -- C# LSP (Roslyn) — load on cs filetype.

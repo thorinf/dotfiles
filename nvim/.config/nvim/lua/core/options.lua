@@ -52,15 +52,17 @@ vim.api.nvim_create_autocmd("VimResized", {
 vim.keymap.set("n", "<leader>E", "<cmd>Explore<CR>", { desc = "Open netrw (backup)" })
 
 -- Zen mode: hide warnings, only show errors.
+local saved_diagnostics
 vim.keymap.set("n", "<leader>z", function()
-  if vim.g.zen_mode_enabled then
-    vim.diagnostic.config({ virtual_text = true, underline = true })
-    vim.g.zen_mode_enabled = false
+  if saved_diagnostics then
+    vim.diagnostic.config(saved_diagnostics)
+    saved_diagnostics = nil
   else
+    local current = vim.diagnostic.config()
+    saved_diagnostics = { virtual_text = current.virtual_text, underline = current.underline }
     vim.diagnostic.config({
       virtual_text = { severity = { min = vim.diagnostic.severity.ERROR } },
       underline = { severity = { min = vim.diagnostic.severity.ERROR } },
     })
-    vim.g.zen_mode_enabled = true
   end
 end, { desc = "Toggle zen mode" })

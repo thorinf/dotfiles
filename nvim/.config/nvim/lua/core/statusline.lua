@@ -118,7 +118,7 @@ local components = {
         icon_hl = spec.hl
       end
       parts[#parts + 1] = fmt(icon, icon_hl)
-      parts[#parts + 1] = fmt(head, spec.hl)
+      parts[#parts + 1] = fmt(head:gsub("%%", "%%%%"), spec.hl)
       return table.concat(parts, " ")
     end,
   },
@@ -155,21 +155,13 @@ local components = {
       if icon then
         parts[#parts + 1] = fmt(icon, icon_hl)
       end
-      parts[#parts + 1] = fmt(name, spec.hl)
+      parts[#parts + 1] = fmt(name:gsub("%%", "%%%%"), spec.hl)
       return table.concat(parts, " ")
     end,
   },
   diagnostics = {
     render = function()
-      local diagnostics = vim.diagnostic.get(0)
-      if not diagnostics or #diagnostics == 0 then
-        return ""
-      end
-      local counts = {}
-      for _, item in ipairs(diagnostics) do
-        local severity = item.severity
-        counts[severity] = (counts[severity] or 0) + 1
-      end
+      local counts = vim.diagnostic.count(0)
       local parts = {}
       for _, level in ipairs(diagnostic_levels) do
         local count = counts[level.severity]

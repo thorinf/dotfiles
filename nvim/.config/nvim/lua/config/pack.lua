@@ -27,13 +27,15 @@ vim.pack.add({
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.x") },
   { src = "https://github.com/L3MON4D3/LuaSnip" },
 
+  -- Parser and query installer for native Tree-sitter highlighting
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+
   -- LSP + formatter
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/mason-org/mason.nvim" },
   { src = "https://github.com/mason-org/mason-lspconfig.nvim" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/aznhe21/actions-preview.nvim" },
-  { src = "https://github.com/rachartier/tiny-code-action.nvim" },
   { src = "https://github.com/seblyng/roslyn.nvim" },
 
   -- finder + utilities
@@ -54,7 +56,6 @@ vim.pack.add({
 
   -- lua dev
   { src = "https://github.com/folke/lazydev.nvim" },
-  { src = "https://github.com/Bilal2453/luvit-meta" },
 })
 
 -- Belt-and-braces: ensure compiled artifacts exist even if PackChanged was missed.

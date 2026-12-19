@@ -1,24 +1,15 @@
--- Native treesitter highlighting via nvim 0.12+ APIs.
--- Plugin removed (nvim-treesitter master archived 2026-04 and broken on 0.12).
--- Parsers + non-bundled queries live in ~/.local/share/nvim/site/.
--- To install a new parser: build the .so via tree-sitter-cli and drop it in the parser dir.
+-- Install extra parsers explicitly with :InstallParsers, never during file open.
+local extra = { "bash", "cpp", "cuda", "json", "python", "toml", "yaml" }
+local supported = vim.list_extend({ "lua", "vim", "vimdoc", "query", "c", "markdown", "markdown_inline", "sh" }, extra)
+vim.treesitter.language.register("bash", "sh")
 
-local supported = {
-  "lua",
-  "vim",
-  "vimdoc",
-  "query",
-  "c",
-  "cpp",
-  "cuda",
-  "python",
-  "markdown",
-  "markdown_inline",
-  "toml",
-  "yaml",
-  "json",
-  "bash",
-}
+vim.api.nvim_create_user_command("InstallParsers", function()
+  require("nvim-treesitter").install(extra):wait(300000)
+  for _, lang in ipairs(extra) do
+    assert(vim.treesitter.language.add(lang), "Missing parser for " .. lang)
+    assert(vim.treesitter.query.get(lang, "highlights"), "Missing highlight queries for " .. lang)
+  end
+end, { desc = "Install and verify configured Tree-sitter parsers" })
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = supported,

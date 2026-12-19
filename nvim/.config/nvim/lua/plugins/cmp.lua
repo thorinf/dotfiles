@@ -1,7 +1,5 @@
-local disabled_ft = { "TelescopePrompt", "grug-far" }
-
 local function is_enabled()
-  return not vim.tbl_contains(disabled_ft, vim.bo.filetype) and vim.b.completion ~= false and vim.bo.buftype ~= "prompt"
+  return vim.bo.filetype ~= "TelescopePrompt" and vim.b.completion ~= false and vim.bo.buftype ~= "prompt"
 end
 
 -- blink.cmp eager-loads so the first completion popup is responsive.

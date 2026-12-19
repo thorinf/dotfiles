@@ -146,9 +146,35 @@ local function check()
     end,
   }
   package.loaded.mason = { setup = function() end }
-  package.loaded["mason-lspconfig"] = { setup = function() end }
+  local mason_config
+  package.loaded["mason-lspconfig"] = {
+    setup = function(config)
+      mason_config = config
+    end,
+  }
   package.loaded["blink.cmp"] = {}
   require("plugins.lsp")
+  require("core.options")
+  local toggle = vim.fn.maparg(" z", "n", false, true).callback
+  local before = vim.deepcopy(vim.diagnostic.config())
+  toggle()
+  assert(vim.diagnostic.config().virtual_text.severity.min == vim.diagnostic.severity.ERROR)
+  toggle()
+  assert(vim.deep_equal(before, vim.diagnostic.config()), "Zen mode changed diagnostic settings")
+
+  local statusline = require("core.statusline")
+  vim.cmd.enew()
+  vim.api.nvim_buf_set_name(0, scratch .. "/100%file.lua")
+  vim.b.gitsigns_status_dict = { head = "feature/%progress" }
+  local left_status = vim.api.nvim_eval_statusline(statusline.evaluate("left"), { maxwidth = 120 }).str
+  assert(left_status:find("100%file.lua", 1, true) and left_status:find("feature/%progress", 1, true))
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { "unsaved edit" })
+  vim.cmd("normal  lr")
+  assert(vim.bo.modified and vim.api.nvim_get_current_line() == "unsaved edit")
+  vim.cmd("bwipeout!")
+  assert(vim.deep_equal(mason_config.automatic_enable, mason_config.ensure_installed))
+  assert(vim.tbl_contains(mason_config.automatic_enable, "ruff"))
+  assert(not vim.tbl_contains(mason_config.automatic_enable, "hls"))
   package.loaded.conform = nil
   vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/site/pack/core/opt/conform.nvim")
   local python = scratch .. "/python"
