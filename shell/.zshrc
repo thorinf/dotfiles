@@ -86,11 +86,9 @@ setopt hist_find_no_dups
 [[ -f ~/.aliases.private ]] && source ~/.aliases.private
 [[ -f ~/.aliases.local ]] && source ~/.aliases.local
 
-# bun completions
-[ -s "/Users/thorin/.bun/_bun" ] && source "/Users/thorin/.bun/_bun"
-
 # bun
 export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # .NET SDK
