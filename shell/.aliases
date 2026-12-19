@@ -17,6 +17,20 @@ alias vim='nvim'
 alias emacs='emacs -nw'
 alias c='clear'
 
+# Keep Codex tool calls and hooks attached to the Herdr pane that launched them.
+if [[ "${HERDR_ENV:-}" == 1 ]]; then
+  codex() {
+    local arg
+    for arg in "$@"; do
+      case "$arg" in
+        --no-daemon|--remote|--remote=*) command codex "$@"; return ;;
+        --) break ;;
+      esac
+    done
+    command codex --no-daemon "$@"
+  }
+fi
+
 # platform-specific
 if command -v nvidia-smi >/dev/null 2>&1; then
   alias smi='watch -n 0.1 nvidia-smi'
