@@ -1,4 +1,4 @@
-.PHONY: install adopt uninstall restow brew apt nvim-linux starship-linux
+.PHONY: install adopt uninstall restow brew apt nvim-linux starship-linux check
 
 PACKAGES := editor emacs ghostty lint nvim ruff shell starship tmux
 STOW ?= stow
@@ -23,14 +23,26 @@ uninstall:
 restow:
 	$(STOW) -t $(STOW_TARGET) --restow $(PACKAGES)
 
+check:
+	zsh tests/check-shell.zsh
+	sh tests/check-tmux.sh
+	@log=$$(mktemp) || exit 1; trap 'rm -f "$$log"' EXIT; \
+		NVIM_LOG_FILE="$$log" nvim --headless -u NONE -i NONE -l tests/check-nvim.lua
+	python3 tests/check-herdr.py
+	@if command -v herdr >/dev/null; then \
+		HERDR_CONFIG_PATH="$(CURDIR)/herdr/.config/herdr/config.toml" herdr config check; \
+	else echo "Skipping optional Herdr config check (herdr missing)"; fi
+	git diff --check
+	git diff --cached --check
+
 brew:
-	brew install stow neovim tmux ripgrep btop node ccache fzf starship \
+	brew install stow neovim tmux ripgrep btop node ccache fzf starship tree gh jq uv tree-sitter-cli \
 		pre-commit stylua shfmt shellcheck gitleaks clang-format prettier
 
 apt:
 	sudo apt update && sudo apt install -y stow tmux zsh ripgrep btop ccache fzf \
 		pre-commit shfmt shellcheck clang-format curl tar gzip nodejs npm \
-		git build-essential
+		git build-essential tree gh jq python3
 	$(MAKE) nvim-linux
 	$(MAKE) starship-linux
 	mkdir -p $(HOME)/.npm-global

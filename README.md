@@ -13,6 +13,9 @@ make apt     # Ubuntu/Debian
 # stow dotfiles (restows repo versions into $HOME)
 make install
 
+# after first launching Neovim to install its plugins
+make check
+
 # first-time adoption of existing dotfiles into the repo
 make adopt
 
@@ -21,6 +24,13 @@ stow -t ~ --adopt editor emacs ghostty lint nvim ruff shell starship tmux
 stow -t ~ --restow editor emacs ghostty lint nvim ruff shell starship tmux
 git status  # review and commit the adopted files
 ```
+
+## Neovim highlighting
+
+Run `:InstallParsers` once in Neovim to install and verify highlighting for
+Bash, C++, CUDA, JSON, Python, TOML and YAML. This requires a C compiler,
+curl, tar and Tree-sitter CLI 0.26.1 or later. The macOS bootstrap includes
+the CLI. On Linux, install it separately before running the command.
 
 ## Herdr (optional)
 
@@ -47,3 +57,7 @@ through a temporary tab. An interruption can leave a pane in that tab.
 After Ctrl+S, use w to switch spaces, g to find an agent, Shift+G to create
 a Git worktree, and ? to see the keymap. The Python popup (p) uses uv and
 IPython when available and falls back to python3.
+
+In Herdr panes, the shared shell aliases add `--no-daemon` to local Codex
+launches so each agent inherits its own pane environment. Explicit `--remote`
+connections pass through. Use `command codex` to bypass the wrapper.
