@@ -1,0 +1,65 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+s"
+detach = ["prefix+d", "prefix+q"]
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+focus_pane_left = ["prefix+left", "prefix+h"]
+focus_pane_down = ["prefix+down", "prefix+j"]
+focus_pane_up = ["prefix+up", "prefix+k"]
+focus_pane_right = ["prefix+right", "prefix+l"]
+split_vertical = "prefix+%"
+split_horizontal = 'prefix+"'
+zoom = "prefix+m"
+edit_scrollback = "prefix+v"
+previous_tab = "prefix+shift+p"
+rename_pane = "prefix+alt+p"
+rename_tab = "prefix+comma"
+cycle_pane_next = ["prefix+o", "prefix+tab"]
+open_notification_target = "prefix+shift+o"
+
+# From the repo root: herdr plugin link "$PWD/herdr/.config/herdr/layout-cycle" --enabled
+[[keys.command]]
+key = ["prefix+space", "prefix+ctrl+space"]
+type = "plugin_action"
+command = "layout-cycle.next"
+description = "Next pane layout"
+
+[[keys.command]]
+key = "prefix+shift+space"
+type = "plugin_action"
+command = "layout-cycle.previous"
+description = "Previous pane layout"
+
+[[keys.command]]
+key = "prefix+!"
+type = "shell"
+command = '"$HERDR_BIN_PATH" pane move "$HERDR_ACTIVE_PANE_ID" --new-tab --focus'
+description = "Break pane into a new tab"
+
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = 'exec "${SHELL:-sh}"'
+description = "Popup terminal"
+width = "60%"
+height = "60%"
+
+[[keys.command]]
+key = "prefix+p"
+type = "popup"
+command = "command -v uv >/dev/null && uv run --with ipython ipython || python3"
+description = "Popup Python REPL"
+width = "60%"
+height = "60%"
+
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "terminal_title_stripped"],
+  ["agent", "workspace"],
+]
+
+[theme]
+name = "terminal"
+auto_switch = false

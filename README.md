@@ -21,3 +21,29 @@ stow -t ~ --adopt editor emacs ghostty lint nvim ruff shell starship tmux
 stow -t ~ --restow editor emacs ghostty lint nvim ruff shell starship tmux
 git status  # review and commit the adopted files
 ```
+
+## Herdr (optional)
+
+Install Herdr and Python 3 (`brew install herdr python` on macOS). From this
+checkout, link individual files so Herdr keeps session data in your home directory.
+
+```sh
+stow --no-folding -t "$HOME" --restow herdr
+herdr config check
+herdr
+```
+
+In a Herdr pane in this checkout, register the local layout plugin once.
+
+```sh
+herdr plugin link "$PWD/herdr/.config/herdr/layout-cycle" --enabled
+herdr server reload-config
+```
+
+Press Ctrl+S, then Space to cycle layouts or Shift+Space to go backwards.
+With two panes, Space toggles rows and columns. The plugin moves live panes
+through a temporary tab. An interruption can leave a pane in that tab.
+
+After Ctrl+S, use w to switch spaces, g to find an agent, Shift+G to create
+a Git worktree, and ? to see the keymap. The Python popup (p) uses uv and
+IPython when available and falls back to python3.
