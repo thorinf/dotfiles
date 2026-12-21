@@ -17,6 +17,7 @@ vim.opt.mouse = "a"
 vim.opt.showmode = false
 
 vim.opt.clipboard = "unnamedplus"
+vim.opt.report = 0 -- Show feedback even for single-line yanks.
 
 vim.opt.breakindent = true
 
