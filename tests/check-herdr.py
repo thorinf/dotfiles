@@ -21,3 +21,12 @@ for count in range(2, 17):
     assert len(layouts) == (2 if count == 2 else 5)
     assert len({cycle["shape"](tree) for tree in layouts}) == len(layouts)
     assert all(leaves(tree) == panes for tree in layouts)
+
+
+herdr = plugin.parent.parent
+toggle = runpy.run_path(str(herdr / "toggle-sound.py"))["toggle"]
+original = (herdr / "config.toml").read_text().replace("[ui.sound]\nenabled = false", "[ui.sound]\nenabled = true")
+muted, enabled = toggle(original)
+assert not enabled
+assert muted == original.replace("[ui.sound]\nenabled = true", "[ui.sound]\nenabled = false")
+assert toggle(muted) == (original, True)

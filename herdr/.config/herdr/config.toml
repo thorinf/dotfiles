@@ -39,6 +39,14 @@ command = '"$HERDR_BIN_PATH" pane move "$HERDR_ACTIVE_PANE_ID" --new-tab --focus
 description = "Break pane into a new tab"
 
 [[keys.command]]
+key = "prefix+shift+m"
+type = "popup"
+command = 'python3 -I "$HOME/.config/herdr/toggle-sound.py"'
+description = "Mute or unmute agent sounds"
+width = 30
+height = 3
+
+[[keys.command]]
 key = "prefix+t"
 type = "popup"
 command = 'exec "${SHELL:-sh}"'
@@ -53,6 +61,9 @@ command = "command -v uv >/dev/null && uv run --with ipython ipython || python3"
 description = "Popup Python REPL"
 width = "60%"
 height = "60%"
+
+[ui.sound]
+enabled = true
 
 [ui.sidebar.agents]
 rows = [

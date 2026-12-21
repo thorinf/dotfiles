@@ -54,6 +54,10 @@ Press Ctrl+S, then Space to cycle layouts or Shift+Space to go backwards.
 With two panes, Space toggles rows and columns. The plugin moves live panes
 through a temporary tab. An interruption can leave a pane in that tab.
 
+Press Ctrl+S, then Shift+M to mute or unmute agent sounds. Visual notifications
+stay enabled. The shortcut changes `[ui.sound] enabled` in the linked config
+and reloads it. Unmute to restore the tracked default. Lowercase m still zooms.
+
 After Ctrl+S, use w to switch spaces, g to find an agent, Shift+G to create
 a Git worktree, and ? to see the keymap. The Python popup (p) uses uv and
 IPython when available and falls back to python3.
